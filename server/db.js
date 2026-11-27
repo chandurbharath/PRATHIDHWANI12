@@ -1,7 +1,12 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-const dbPath = path.join(__dirname, 'prathidhwani.db');
+const os = require('os');
+const fs = require('fs');
+// On serverless environments (like Vercel AWS Lambda), write to writable /tmp
+const isServerless = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME;
+const dbDir = isServerless ? os.tmpdir() : __dirname;
+const dbPath = path.join(dbDir, 'prathidhwani.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
