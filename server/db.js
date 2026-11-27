@@ -15,11 +15,18 @@ db.serialize(() => {
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       email TEXT UNIQUE NOT NULL,
+      password TEXT,
+      name TEXT,
       role TEXT NOT NULL, -- 'student', 'faculty', 'director'
       department TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+
+  // Migration for password column if table existed without it
+  db.run("ALTER TABLE users ADD COLUMN password TEXT", (err) => {});
+  db.run("ALTER TABLE users ADD COLUMN name TEXT", (err) => {});
 
   // Departments table
   db.run(`
