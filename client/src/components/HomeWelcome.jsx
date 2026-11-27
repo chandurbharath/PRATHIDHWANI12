@@ -79,8 +79,7 @@ export default function HomeWelcome({ onSelectPortal, onTrackDirect }) {
       </section>
 
       {/* 4 Designated Role Portals */}
-      <section className="space-y-4">
-        <section id="portals-section" className="space-y-4 pt-4">
+      <section id="portals-section" className="space-y-4 pt-4">
           <div className="text-center max-w-xl mx-auto mb-8">
             <h2 className="text-2xl font-bold text-slate-900">Choose Your Designated Portal</h2>
             <p className="text-slate-600 text-sm mt-1">
