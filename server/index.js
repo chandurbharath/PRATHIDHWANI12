@@ -23,7 +23,10 @@ app.get('/api/firebase/status', (req, res) => {
 });
 
 // Uploads directory
-const uploadDir = path.join(__dirname, 'uploads');
+const os = require('os');
+const uploadDir = (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) 
+  ? path.join(os.tmpdir(), 'uploads') 
+  : path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }

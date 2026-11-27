@@ -1,4 +1,9 @@
-const admin = require('firebase-admin');
+let admin;
+try {
+  admin = require('firebase-admin');
+} catch (e) {
+  admin = null;
+}
 const path = require('path');
 const fs = require('fs');
 
